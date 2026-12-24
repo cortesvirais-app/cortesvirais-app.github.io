@@ -69,6 +69,10 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px;border-radius:22px}
 .hero h1{font-size:clamp(42px,4.35vw,64px);margin:18px 0 24px}
 .id{font-weight:500;font-size:17px}
 .sub{color:var(--soft);font-size:clamp(17px,1.35vw,19px);max-width:31em}
+.preco{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:26px}
+.preco strong{font:500 clamp(30px,2.5vw,38px)/1.15 Poppins,Inter,sans-serif;letter-spacing:-.04em}
+.preco em{flex-basis:100%;font-style:normal;font-size:16px;line-height:1.5;margin-top:4px}
+.preco+.acts{margin-top:22px}.end .preco{margin:0 0 24px}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:32px}
 
 /* palco da demonstração: as classes f2 a f5 se acumulam conforme a sequência avança */
@@ -217,13 +221,13 @@ footer img{width:108px;height:auto}
   header nav{gap:0}.app header [data-nav]{display:none}
   .hero .in{padding-top:8px;padding-bottom:40px}
   .hero h1{margin:8px 0 14px}
-  .acts{margin-top:20px}#demo{margin-top:28px}
+  .preco{margin-top:18px}.preco+.acts,.acts{margin-top:18px}#demo{margin-top:28px}
   .steps{gap:8px}.steps button{font-size:14px}
   .row{grid-template-columns:44px minmax(0,1fr);row-gap:28px}
   .num{padding-top:.25em}.vig{grid-column:1/-1}
   .ed{width:100%}
   .mon{grid-template-columns:minmax(0,1fr);row-gap:18px}
-  .end .in{min-height:820px;padding-bottom:28px}
+  .end .in{min-height:920px;padding-bottom:28px}
   .end .el{height:270px;right:-7vw;bottom:140px}
   .gota{width:130px;right:26vw;top:auto;bottom:175px}
   .painel{padding:14px 14px 4px;border-radius:26px;margin-inline:-8px}
@@ -314,6 +318,7 @@ footer img{width:108px;height:auto}
         <p class="id">Cortador viral automático</p>
         <h1><span><i>Seu canal </i></span><span><i>de cortes </i></span><span class="nq"><i>no automático.</i></span></h1>
         <p class="sub">O app encontra bons trechos em canais que liberam cortes, edita e publica no YouTube e no Instagram. Você não precisa gravar nem enviar vídeos.</p>
+        <p class="preco"><strong>R$ 29,90</strong><span>pagamento único</span><em>Para Mac. Usa a sua assinatura do Claude, paga à parte.</em></p>
         <div class="acts">
           <a class="btn" data-app hidden>Quero automatizar meu canal</a>
           <button class="btn" id="ver" type="button"><svg aria-hidden="true"><use href="#play"/></svg>Ver demonstração</button>
@@ -374,6 +379,7 @@ footer img{width:108px;height:auto}
   <div class="in">
     <section aria-labelledby="fim">
       <h2 id="fim">Pronto para automatizar seu canal de cortes?</h2>
+      <p class="preco"><strong>R$ 29,90</strong><span>pagamento único</span><em>Para Mac. Usa a sua assinatura do Claude, paga à parte.</em></p>
       <a class="btn" data-app hidden>Quero automatizar meu canal</a>
       <button class="btn" id="rever" type="button"><svg aria-hidden="true"><use href="#play"/></svg>Rever demonstração</button>
       <p class="lic">Ao comprar, você concorda com os <a href="termos.html">termos de uso</a>. A licença é pessoal: não é permitido copiar, compartilhar ou revender o código.</p>
@@ -555,7 +561,7 @@ const MURAL = ["voz", "luz", "c", "cena", "som", "d", "ritmo", "foco", "a", "cor
     mural.animate([{ opacity: .1, transform: "rotate(-12deg) scale(1.5)" }, { opacity: .62, offset: .2 }, { opacity: .62, transform: "rotate(-12deg) scale(1.18)", offset: .56 }, { opacity: .3, transform: "rotate(-12deg) scale(1)" }], { duration: 2700, easing: "ease-out" });
     const entra = (el, atraso, de) => el.animate([{ opacity: 0, transform: de }, { opacity: 1, transform: "none" }], { duration: 850, delay: atraso, easing: "cubic-bezier(.2,1.1,.3,1)", fill: "backwards" });
     entra($("#demo"), 1750, "translateY(90px) scale(.9)");
-    [".id", ".sub", ".acts", ".rev"].forEach((q, i) => entra($(q), 2050 + i * 90, "translateY(24px)"));
+    [".id", ".sub", ".preco", ".acts", ".rev"].forEach((q, i) => entra($(q), 2050 + i * 90, "translateY(24px)"));
     entra($("header"), 1650, "translateY(-90px)");
     $("#como-funciona").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 2200, fill: "backwards" });
     subida.finished.then(() => vigia.observe($(".stage")), () => vigia.observe($(".stage")));
@@ -604,7 +610,10 @@ const MURAL = ["voz", "luz", "c", "cena", "som", "d", "ritmo", "foco", "a", "cor
 
   if (APP_URL) {
     document.body.classList.add("app");
-    $$("[data-app]").forEach(a => { a.href = APP_URL; if (window.top !== window) a.target = "_blank"; a.rel = "noopener"; a.hidden = false; });
+    // a origem da visita (utm) segue para o checkout, para a Cakto mostrar de qual anúncio veio
+    const compra = new URL(APP_URL);
+    new URLSearchParams(location.search).forEach((v, k) => { if (/^(utm_(source|medium|campaign|content|term)|fbclid)$/.test(k)) compra.searchParams.set(k, v); });
+    $$("[data-app]").forEach(a => { a.href = compra.href; if (window.top !== window) a.target = "_blank"; a.rel = "noopener"; a.hidden = false; });
     $("[data-nav]").textContent = "Como funciona";
     $("#ver").className = "txt";
     $("#rever").hidden = true;
