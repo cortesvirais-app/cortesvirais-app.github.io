@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cortador viral automático | Clivus</title>
-<meta name="description" content="O app lê o seu episódio, escolhe os melhores trechos, corta na vertical, legenda e publica no YouTube e no Instagram. Para Mac.">
+<meta name="description" content="O app lê o seu episódio, escolhe os melhores trechos, corta na vertical, legenda e publica no YouTube e no Instagram.">
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,12 +39,10 @@ figcaption{font-size:15px;color:var(--soft);margin-top:14px}.hero figcaption{tex
 .num dd{font:500 clamp(38px,6.4vw,88px)/1 Poppins,Inter,sans-serif;letter-spacing:-.05em}.num dt{color:var(--soft);margin-top:10px}
 .prova .nota{max-width:42em}
 .passos{margin-top:clamp(28px,4vw,56px)}
-.passos li,.req li,.faq details{border-top:1px solid var(--line)}
+.passos li,.faq details{border-top:1px solid var(--line)}
 .passos li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 32px;padding-block:26px}
 .passos h3{font-size:clamp(23px,2.3vw,32px)}.passos p{color:var(--soft)}
 .tela{margin-top:32px}.tela div{overflow-x:auto;border-radius:16px;border:1px solid var(--line)}.tela img{width:100%;min-width:620px;height:auto}
-.dois{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
-.req li{padding-block:16px}.req li:first-child{border:0;padding-top:0}.req b{font-weight:600}
 .claro{background:url("grao.png") 0 0/192px #F6F6F6;color:var(--bg);color-scheme:light;--soft:#525254;--line:#C9C9CC;--ink:#2D2D2F}
 .claro .btn{background:linear-gradient(#4A4A4D,#2D2D2F);box-shadow:0 16px 30px -12px rgba(45,45,47,.6);color:#F6F6F6}
 .ofs{display:flex;flex-wrap:wrap;gap:20px;margin:clamp(28px,4vw,56px) 0 28px}
@@ -52,10 +50,10 @@ figcaption{font-size:15px;color:var(--soft);margin-top:14px}.hero figcaption{tex
 .of h3{font-size:24px}.of ul{display:grid;gap:8px;padding-left:1.1em;list-style:disc;color:var(--soft);margin-bottom:auto}
 .of .btn{margin-top:14px;width:100%}.of span{color:var(--soft)}
 .faq summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:18px}.faq details p{color:var(--soft);padding-bottom:22px;max-width:40em}
-.claro .lic{max-width:44em}
+.miudo{font-size:14px;line-height:1.55;color:var(--soft)}.of .miudo+.btn{margin-top:0}.lic{max-width:56em}.lic+.lic{margin-top:10px}
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-top:56px;font-size:16px}footer img{width:108px;height:auto}footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:800px){
- body{font-size:16px}.hero .in,.passos li,.dois{grid-template-columns:minmax(0,1fr)}
+ body{font-size:16px}.hero .in,.passos li{grid-template-columns:minmax(0,1fr)}
  header .in{padding-block:12px}.hero .in{padding-top:12px}.hero h1{margin-bottom:14px}.preco{margin:18px 0 14px}.hero .btn{width:100%}
  .num{gap:14px}.num dt{font-size:15px;line-height:1.4}.hero video{max-width:270px}
 }
@@ -63,15 +61,15 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-top:5
 </style>
 </head>
 <body>
-<header><div class="in"><img src="logo-branco.png" alt="Clivus" width="640" height="133"><a class="btn" data-app href="https://pay.cakto.com.br/72a5q2q_1525584">Quero o app</a></div></header>
+<header><div class="in"><img src="logo-branco.png" alt="Clivus" width="640" height="133"><a class="btn" href="#comprar">Quero o app</a></div></header>
 <main>
 <section class="hero"><div class="in">
   <div>
     <h1>Seu podcast vira cortes sem você editar.</h1>
     <p class="sub">O Cortador viral automático lê o episódio inteiro, escolhe os melhores trechos, corta na vertical, legenda e publica no seu YouTube e Instagram.</p>
-    <p class="preco"><strong>R$ 29,90</strong><span>uma vez, sem mensalidade do app</span></p>
-    <a class="btn" data-app href="https://pay.cakto.com.br/72a5q2q_1525584">Quero cortar meu podcast</a>
-    <p class="nota">Só para Mac. Precisa da assinatura do Claude, paga à parte. Você tem 7 dias para desistir e receber o dinheiro de volta.</p>
+    <p class="preco"><strong>R$ 29,90</strong><span>pagamento único</span></p>
+    <a class="btn" href="#comprar">Quero cortar meu podcast</a>
+    <p class="nota">Você tem 7 dias para desistir e receber o dinheiro de volta.</p>
   </div>
   <figure>
     <video id="v" src="app.mp4" poster="app.jpg" muted loop playsinline preload="metadata" width="720" height="1280" aria-label="Animação: o app lê o episódio, escolhe os trechos, corta na vertical, legenda e publica"></video>
@@ -96,30 +94,8 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-top:5
   <figure class="tela"><div tabindex="0" role="region" aria-label="Tela do painel"><img src="fila.png" alt="Painel do app com a fila de cortes e os botões para assistir, aprovar e descartar" loading="lazy"></div><figcaption>O painel do app, com cortes de exemplo.</figcaption></figure>
 </div></section>
 
-<section class="sec"><div class="in dois">
-  <h2>Antes de comprar, confira.</h2>
-  <ul class="req">
-    <li><b>Um Mac</b> ligado e na internet enquanto o app trabalha. Não funciona no Windows nem no celular.</li>
-    <li><b>Uma assinatura do Claude</b>, Pro ou superior, paga à parte. É ele que escolhe os trechos.</li>
-    <li><b>Um canal no YouTube</b> com os seus episódios. Para o Instagram, uma conta profissional.</li>
-    <li><b>Cerca de 1 hora</b> para configurar. Você usa o Terminal e cria uma credencial gratuita no Google, seguindo o guia.</li>
-  </ul>
-</div></section>
-</main>
-
-<div class="claro"><div class="in sec" style="border:0">
-  <h2>Comece pelo próximo episódio.</h2>
-  <div class="ofs">
-    <section class="of"><h3>Só o app</h3><p><strong>R$ 29,90</strong> <span>uma vez</span></p>
-      <ul><li>O app e o guia de instalação</li><li>Uso nos seus próprios canais</li><li>Suporte no WhatsApp por 12 meses</li></ul>
-      <a class="btn" data-app href="https://pay.cakto.com.br/72a5q2q_1525584">Quero o app</a></section>
-    <section class="of" id="instalacao" hidden><h3>App com instalação acompanhada</h3><p><strong>R$ 197</strong> <span>uma vez</span></p>
-      <ul><li>Tudo do app</li><li>Uma chamada de até 1h30 para instalar com você</li><li>Seu canal conectado e os primeiros cortes gerados</li></ul>
-      <a class="btn" data-inst>Quero instalar com ajuda</a></section>
-  </div>
-  <p class="nota lic">Você pode desistir em até 7 dias da compra e receber o dinheiro de volta. Ao comprar, você concorda com os <a href="termos.html">termos de uso</a>.</p>
-
-  <div class="faq" style="margin-top:clamp(56px,8vw,104px)">
+<section class="sec"><div class="in">
+<div class="faq">
     <h2 style="margin-bottom:28px">Dúvidas</h2>
     <details><summary>Tem mensalidade?</summary><p>O app não tem. A assinatura do Claude é cobrada à parte, pela Anthropic.</p></details>
     <details><summary>Preciso enviar o episódio para algum lugar?</summary><p>Não para nós. O app roda no seu Mac e busca os episódios no seu canal. Se o arquivo já está no Mac, você também pode cortar a partir dele, desde que o episódio esteja no seu YouTube.</p></details>
@@ -127,6 +103,24 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-top:5
     <details><summary>Posso cortar podcast dos outros?</summary><p>Só com autorização ou quando o dono publica que libera cortes. Mesmo assim, o YouTube pode não monetizar conteúdo reutilizado.</p></details>
     <details><summary>Vou viralizar ou ganhar dinheiro?</summary><p>Não dá para prometer. O app tira de você o trabalho de cortar e publicar. O resultado depende do conteúdo e do público.</p></details>
   </div>
+</div></section>
+</main>
+
+<div class="claro" id="comprar"><div class="in sec" style="border:0">
+  <h2>Comece pelo próximo episódio.</h2>
+  <div class="ofs">
+    <section class="of"><h3>Só o app</h3><p><strong>R$ 29,90</strong> <span>uma vez</span></p>
+      <ul><li>O app e o guia de instalação</li><li>Uso nos seus próprios canais</li><li>Suporte no WhatsApp por 12 meses</li></ul>
+      <p class="miudo">Para Mac. Requer assinatura do Claude, cobrada à parte.</p>
+      <a class="btn" data-app href="https://pay.cakto.com.br/72a5q2q_1525584">Quero o app</a></section>
+    <section class="of" id="instalacao" hidden><h3>App com instalação acompanhada</h3><p><strong>R$ 197</strong> <span>uma vez</span></p>
+      <ul><li>Tudo do app</li><li>Uma chamada de até 1h30 para instalar com você</li><li>Seu canal conectado e os primeiros cortes gerados</li></ul>
+      <p class="miudo">Para Mac. Requer assinatura do Claude, cobrada à parte.</p>
+      <a class="btn" data-inst>Quero instalar com ajuda</a></section>
+  </div>
+  <p class="miudo lic">Requisitos: um Mac ligado e na internet enquanto o app trabalha (não funciona no Windows nem no celular), assinatura do Claude Pro ou superior, paga à parte, e um canal no YouTube com os seus episódios. Para o Instagram, uma conta profissional. A primeira configuração leva cerca de 1 hora, com o guia, e usa o Terminal e uma credencial gratuita do Google.</p>
+  <p class="miudo lic">Você pode desistir em até 7 dias da compra e receber o dinheiro de volta. Ao comprar, você concorda com os <a href="termos.html">termos de uso</a>.</p>
+
   <footer><img src="logo-preto.png" alt="Clivus" width="640" height="133"><a href="https://wa.me/5581986993397?text=Oi%21%20Preciso%20de%20suporte%20com%20o%20Cortador%20viral%20autom%C3%A1tico." target="_blank" rel="noopener">Suporte no WhatsApp</a><a href="termos.html">Termos de uso</a></footer>
 </div></div>
 <script>
